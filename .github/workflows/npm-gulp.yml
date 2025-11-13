@@ -1,0 +1,40 @@
+name: NodeJS with Gulp
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x, 22.x]
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ matrix.node-version }}
+
+    - name: Build
+      run: |
+        npm install
+        gulp
+            - name: ServiceNow CI/CD Install App
+  # You may pin to the exact commit or the version.
+  # uses: ServiceNow/sncicd-install-app@c2cd948de450aff560f8d2572255f758385996c7
+  uses: ServiceNow/sncicd-install-app@2.0.0
+  with:
+    # Application version to install
+    version:   
+    # Version of the base application on which to apply the customizations
+    baseAppVersion: # optional
+    # Only applicable if Application Customization is active and the associated application is a higher version than the currently installed version
+    autoUpgradeBaseApp: # optional
+          
